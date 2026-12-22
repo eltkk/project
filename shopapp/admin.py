@@ -35,7 +35,7 @@ class ProductAdmin(admin.ModelAdmin, ExportAsCSVMixin):
     actions = [
         mark_archived,
         mark_unarchived,
-        "export_csv",
+        "export_as_csv",
     ]
     inlines = [
         OrderInline,
