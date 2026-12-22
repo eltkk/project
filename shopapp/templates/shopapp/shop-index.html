@@ -1,0 +1,23 @@
+{% extends 'shopapp/base.html' %}
+
+{% block title %}Shop{% endblock %}
+
+{% block body %}
+  <h1>Shop</h1>
+  <ul>
+    <li><a href="{% url 'shopapp:products_list' %}">Products</a></li>
+    <li><a href="{% url 'shopapp:orders_list' %}">Orders</a></li>
+    {% if user.is_authenticated %}
+      <li><a href="{% url 'myauth:about-me' %}">Profile</a></li>
+      <li>
+        <form method="post" action="{% url 'myauth:logout' %}">
+          {% csrf_token %}
+          <button type="submit">Log out</button>
+        </form>
+      </li>
+    {% else %}
+      <li><a href="{% url 'myauth:login' %}">Log in</a></li>
+      <li><a href="{% url 'myauth:register' %}">Register</a></li>
+    {% endif %}
+  </ul>
+{% endblock %}
