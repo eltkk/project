@@ -1,0 +1,19 @@
+name: Verify dependency resolution
+on: [push]
+permissions:
+  contents: read
+jobs:
+  lock:
+    runs-on: ubuntu-latest
+    container: python:3.12-slim
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Generate lock
+        run: |
+          python -m pip install --no-cache-dir poetry==2.5.3
+          poetry lock
+          poetry check --lock
+          sha256sum poetry.lock
+          base64 -w 120 poetry.lock | awk '{printf "LOCKPART%04d:%s\n",NR,$0}'
