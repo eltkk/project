@@ -57,7 +57,7 @@ class ProductsListTestCase(TestCase):
 
     def test_products(self):
         response = self.client.get(reverse("shopapp:products_list"))
-        self.assertQuerysetEqual(
+        self.assertQuerySetEqual(
             response.context["products"],
             Product.objects.filter(archived=False),
         )
