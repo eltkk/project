@@ -32,7 +32,7 @@ docker compose ps
 
 The container runs migrations and collects static files before starting Gunicorn on port 8000. SQLite and uploaded product images are persisted in named volumes.
 
-Open `http://localhost:8000/shop/` for a local deployment, or use the deployed server's address with port 8000.
+Open `http://localhost:8000/shop/` for a local deployment. The container publishes only to the loopback interface; use a reverse proxy (for example Nginx) to expose the site on a public server. Do not expose the container's port directly.
 
 Create an administrator account interactively:
 
