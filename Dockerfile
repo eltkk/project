@@ -13,7 +13,7 @@ COPY pyproject.toml poetry.lock ./
 RUN poetry install --only main --no-root --no-ansi
 
 RUN groupadd --system app \
-    && useradd --system --gid app --no-create-home --shell /usr/sbin/nologin app \
+    && useradd --system --gid app --create-home --shell /usr/sbin/nologin app \
     && mkdir -p /app/database /app/uploads /app/staticfiles /app/.cache \
     && chown -R app:app /app
 
